@@ -1,6 +1,6 @@
 package com.example.miapp
 
-// NUEVO: Importa Intent para la navegación y Context para obtenerlo
+
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -16,13 +16,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-// NUEVO: Importa LocalContext para poder lanzar las nuevas Activities
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-// NUEVO: Importa las activities que vas a abrir
 import com.example.miapp.CameraActivity
 import com.example.miapp.LocationActivity
 import com.example.miapp.ui.theme.MiAppTheme
@@ -43,10 +41,9 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun ComponentesBasicos(modifier: Modifier = Modifier) {
-    // NUEVO: Obtenemos el contexto actual, necesario para iniciar otras Activities
     val context = LocalContext.current
 
-    // Estado para los componentes interactivos
+
     var texto by remember { mutableStateOf("") }
     var checked by remember { mutableStateOf(false) }
     var switchActivo by remember { mutableStateOf(false) }
@@ -59,7 +56,6 @@ fun ComponentesBasicos(modifier: Modifier = Modifier) {
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // ... (Todo tu código anterior de Text, TextField, Button, etc., va aquí sin cambios)
         Text(
             text = "Componentes Básicos",
             fontSize = 24.sp,
@@ -156,20 +152,16 @@ fun ComponentesBasicos(modifier: Modifier = Modifier) {
         Spacer(modifier = Modifier.height(32.dp))
 
 
-        // --- INICIO DE LAS NUEVAS SECCIONES ---
-
-        // NUEVO: Separador para la nueva sección de navegación
-        Divider(modifier = Modifier.padding(vertical = 16.dp))
         Text(
             text = "Navegación",
             style = MaterialTheme.typography.titleLarge
         )
         Spacer(modifier = Modifier.height(16.dp))
 
-        // NUEVO: Botón para ir a la pantalla de la Cámara
+
         Button(
             onClick = {
-                // Creamos un Intent para abrir CameraActivity
+
                 val intent = Intent(context, CameraActivity::class.java)
                 context.startActivity(intent)
             },
@@ -179,17 +171,26 @@ fun ComponentesBasicos(modifier: Modifier = Modifier) {
         }
 
         Spacer(modifier = Modifier.height(8.dp))
-
-        // NUEVO: Botón para ir a la pantalla de Ubicación
         Button(
             onClick = {
-                // Creamos un Intent para abrir LocationActivity
                 val intent = Intent(context, LocationActivity::class.java)
                 context.startActivity(intent)
             },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Abrir Ubicación")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(
+            onClick = {
+                val intent = Intent(context, AccidentActivity::class.java)
+                context.startActivity(intent)
+            },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
+        ) {
+            Text("Registrar Accidente")
         }
 
         Spacer(modifier = Modifier.height(32.dp)) // Espacio al final

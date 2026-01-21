@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permiso de Vibración -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Permisos de ubicación -->    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
@@ -44,7 +47,7 @@
             </intent-filter>
         </activity>
 
-        <!-- CORREGIDO: LocationActivity ahora está al mismo nivel que MainActivity -->
+
         <activity
             android:name=".LocationActivity"
             android:exported="false"
@@ -54,6 +57,11 @@
             android:name=".CameraActivity"
             android:exported="false"
             android:label="Camara"
+            android:theme="@style/Theme.MiApp" />
+        <activity
+            android:name=".AccidentActivity"
+            android:exported="false"
+            android:label="Registro de Accidente"
             android:theme="@style/Theme.MiApp" />
 
     </application>
